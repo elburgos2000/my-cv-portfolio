@@ -4,10 +4,14 @@ import {
   ArrowDownRight,
   ArrowDownToLine,
   ArrowUpRight,
+  BarChart3,
+  Blocks,
   Check,
   Copy,
   Database,
   ExternalLink,
+  FolderGit2,
+  GitBranch,
   Layers,
   Mail,
   MapPin,
@@ -17,7 +21,9 @@ import {
   X,
 } from 'lucide-react';
 import {
+  GITHUB_ECOSYSTEM,
   IMPACT_METRICS,
+  PHILOSOPHY_PILLARS,
   PROJECTS,
   STACK_BLOCKS,
   TIMELINE,
@@ -67,6 +73,7 @@ const LinkedinMark: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' 
 );
 
 const FILTER_ORDER: ProjectCategory[] = ['all', 'data-bi', 'automation', 'web'];
+const PILLAR_ICONS = [BarChart3, Blocks, GitBranch];
 
 export const PortfolioApp: React.FC = () => {
   const [lang, setLang] = useState<Lang>('es');
@@ -142,9 +149,12 @@ export const PortfolioApp: React.FC = () => {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 text-[13px] font-medium text-[#A1A1AA] md:flex">
+          <nav className="hidden items-center gap-6 text-[13px] font-medium text-[#A1A1AA] md:flex">
             <a href="#impacto" className="transition-colors hover:text-[#FAFAFA]">
               {t.nav.impact}
+            </a>
+            <a href="#filosofia" className="transition-colors hover:text-[#FAFAFA]">
+              {t.nav.philosophy}
             </a>
             <a href="#proyectos" className="transition-colors hover:text-[#FAFAFA]">
               {t.nav.projects}
@@ -214,10 +224,10 @@ export const PortfolioApp: React.FC = () => {
       </header>
 
       <main>
-        {/* 2. HERO SECTION ASIMÉTRICO + CANVAS TOPOGRÁFICO */}
+        {/* 2. HERO ASIMÉTRICO (ARQUITECTO DE SOLUCIONES DE NEGOCIO) */}
         <section
           id="inicio"
-          className="relative overflow-hidden border-b border-[#1F1F23] py-20 sm:py-28 lg:py-32"
+          className="relative overflow-hidden border-b border-[#1F1F23] py-20 sm:py-26 lg:py-28"
         >
           <TopographicCanvas />
           <div
@@ -234,16 +244,16 @@ export const PortfolioApp: React.FC = () => {
                 transition={{ duration: 0.42, ease: EASE }}
                 className="lg:col-span-8"
               >
-                <div className="mb-7 inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.08em] text-[#71717A]">
+                <div className="mb-6 inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.08em] text-[#71717A]">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
                   <span>{t.eyebrow}</span>
                 </div>
 
-                <h1 className="mb-6 text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-[#FAFAFA] sm:text-5xl lg:text-[3.4rem]">
+                <h1 className="mb-6 text-3xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#FAFAFA] sm:text-4xl lg:text-[2.75rem]">
                   {t.heroTitle}
                 </h1>
 
-                <p className="mb-9 max-w-2xl text-[15.5px] leading-[1.7] text-[#A1A1AA] sm:text-[17px]">
+                <p className="mb-9 max-w-2xl text-[15.5px] leading-[1.7] text-[#A1A1AA] sm:text-[16.5px]">
                   {t.heroBody}
                 </p>
 
@@ -383,7 +393,65 @@ export const PortfolioApp: React.FC = () => {
           </div>
         </section>
 
-        {/* 4. GALERÍA DE PROYECTOS + DRAWER DE ESTUDIO DE CASO */}
+        {/* 3B. FILOSOFÍA DE INGENIERÍA (3 PILARES) */}
+        <section id="filosofia" className="border-b border-[#1F1F23] py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <motion.div
+              initial={{ opacity: 0.85, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"
+            >
+              <div>
+                <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
+                  02 / {t.nav.philosophy}
+                </p>
+                <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
+                  {t.philosophyHeading}
+                </h2>
+              </div>
+              <p className="max-w-md text-[13.5px] leading-relaxed text-[#71717A]">
+                {t.philosophySub}
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#222226] bg-[#222226] md:grid-cols-3">
+              {PHILOSOPHY_PILLARS.map((pillar, idx) => {
+                const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+                return (
+                  <motion.div
+                    key={pillar.code}
+                    initial={{ opacity: 0.85, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
+                    transition={{ duration: 0.35, ease: EASE }}
+                    className="flex flex-col justify-between bg-[#121215] p-6 sm:p-7"
+                  >
+                    <div>
+                      <div className="mb-5 flex items-center justify-between">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#222226] bg-[#09090B] text-[#FAFAFA]">
+                          <Icon className="h-4 w-4" strokeWidth={1.5} />
+                        </span>
+                        <span className="font-mono text-[11px] text-[#71717A]">
+                          {pillar.code}
+                        </span>
+                      </div>
+                      <h3 className="mb-2.5 text-[16px] font-semibold tracking-[-0.02em] text-[#FAFAFA]">
+                        {pillar.title[lang]}
+                      </h3>
+                      <p className="text-[13.5px] leading-[1.65] text-[#A1A1AA]">
+                        {pillar.description[lang]}
+                      </p>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. GALERÍA DE PROYECTOS (PROBLEMA -> ARQUITECTURA -> RETORNO) + ECOSISTEMA GITHUB */}
         <section id="proyectos" className="border-b border-[#1F1F23] py-20 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <motion.div
@@ -395,7 +463,7 @@ export const PortfolioApp: React.FC = () => {
             >
               <div>
                 <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-                  02 / {t.nav.projects}
+                  03 / {t.nav.projects}
                 </p>
                 <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
                   {t.projectsHeading}
@@ -453,14 +521,18 @@ export const PortfolioApp: React.FC = () => {
                     className="group flex h-full cursor-pointer flex-col justify-between p-6"
                   >
                     <div>
-                      <div className="mb-4 flex items-center justify-between gap-3 font-mono text-[11px] text-[#71717A]">
+                      <div className="mb-3.5 flex items-center justify-between gap-3 font-mono text-[11px] text-[#71717A]">
                         <span>{project.categoryLabel[lang]}</span>
                         <span>{project.year}</span>
                       </div>
 
-                      <h3 className="mb-2.5 text-[18px] font-semibold tracking-[-0.02em] text-[#FAFAFA] transition-colors group-hover:text-white">
+                      <h3 className="mb-2 text-[18px] font-semibold tracking-[-0.02em] text-[#FAFAFA] transition-colors group-hover:text-white">
                         {project.title[lang]}
                       </h3>
+
+                      <p className="mb-3 border-l border-[#27272A] pl-3 text-[12.5px] leading-[1.55] text-[#71717A]">
+                        {project.businessPainShort[lang]}
+                      </p>
 
                       <p className="mb-5 line-clamp-2 text-[13.5px] leading-[1.65] text-[#A1A1AA]">
                         {project.summary[lang]}
@@ -497,6 +569,61 @@ export const PortfolioApp: React.FC = () => {
                 </motion.div>
               ))}
             </div>
+
+            {/* Directorio verificado de repositorios públicos en GitHub */}
+            <div className="mt-14">
+              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-[#FAFAFA]">
+                    {t.reposHeading}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-[#71717A]">{t.reposSub}</p>
+                </div>
+                <a
+                  href="https://github.com/elburgos2000?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[#E4E4E7] transition-colors hover:text-white"
+                >
+                  <span>{t.reposAllLink}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[#222226] bg-[#222226] sm:grid-cols-2 lg:grid-cols-4">
+                {GITHUB_ECOSYSTEM.map((repo) => (
+                  <a
+                    key={repo.name}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between bg-[#121215] p-4 transition-colors hover:bg-[#16161A]"
+                  >
+                    <div>
+                      <div className="mb-2.5 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#71717A]">
+                          {repo.category}
+                        </span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 text-[#52525B] transition-colors group-hover:text-[#FAFAFA]"
+                          strokeWidth={1.5}
+                        />
+                      </div>
+                      <p className="mb-2 flex items-center gap-1.5 font-mono text-[12px] font-medium text-[#FAFAFA] break-all">
+                        <FolderGit2
+                          className="h-3.5 w-3.5 shrink-0 text-[#71717A]"
+                          strokeWidth={1.5}
+                        />
+                        <span className="truncate">{repo.name}</span>
+                      </p>
+                      <p className="text-[12px] leading-[1.55] text-[#A1A1AA]">
+                        {repo.summary[lang]}
+                      </p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -512,7 +639,7 @@ export const PortfolioApp: React.FC = () => {
             >
               <div>
                 <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-                  03 / {t.nav.architecture}
+                  04 / {t.nav.architecture}
                 </p>
                 <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
                   {t.stackHeading}
@@ -567,7 +694,7 @@ export const PortfolioApp: React.FC = () => {
             >
               <div>
                 <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-                  04 / {t.nav.trajectory}
+                  05 / {t.nav.trajectory}
                 </p>
                 <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
                   {t.trajectoryHeading}
@@ -623,7 +750,7 @@ export const PortfolioApp: React.FC = () => {
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-                  05 / Contact
+                  06 / Contact
                 </p>
                 <h2 className="mb-3 text-2xl font-semibold tracking-[-0.03em] text-[#FAFAFA] sm:text-3xl">
                   {t.contactHeading}
@@ -756,7 +883,7 @@ export const PortfolioApp: React.FC = () => {
         </footer>
       </main>
 
-      {/* PANEL LATERAL (DRAWER) DE ESTUDIO DE CASO */}
+      {/* PANEL LATERAL (DRAWER): DOLOR DEL NEGOCIO -> ARQUITECTURA -> RETORNO MEDIBLE */}
       <AnimatePresence>
         {selectedProject && (
           <div className="fixed inset-0 z-50 flex justify-end">
@@ -807,8 +934,9 @@ export const PortfolioApp: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="border-t border-[#1F1F23] pt-5">
-                  <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">
+                {/* 01 Dolor del negocio primero */}
+                <div className="rounded-md border border-[#222226] bg-[#121215] p-4">
+                  <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#E4E4E7]">
                     {t.drawerProblem}
                   </h4>
                   <p className="text-[14px] leading-[1.7] text-[#A1A1AA]">
@@ -816,6 +944,7 @@ export const PortfolioApp: React.FC = () => {
                   </p>
                 </div>
 
+                {/* 02 Arquitectura implementada */}
                 <div className="border-t border-[#1F1F23] pt-5">
                   <h4 className="mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">
                     {t.drawerSolution}
@@ -823,8 +952,19 @@ export const PortfolioApp: React.FC = () => {
                   <p className="text-[14px] leading-[1.7] text-[#A1A1AA]">
                     {selectedProject.solution[lang]}
                   </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {selectedProject.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded border border-[#222226] bg-[#121215] px-2.5 py-1 font-mono text-[11px] text-[#E4E4E7]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
+                {/* 03 Retorno medible */}
                 <div className="border-t border-[#1F1F23] pt-5">
                   <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">
                     {t.drawerResults}
@@ -843,22 +983,6 @@ export const PortfolioApp: React.FC = () => {
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="border-t border-[#1F1F23] pt-5">
-                  <h4 className="mb-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#71717A]">
-                    {t.drawerStack}
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedProject.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded border border-[#222226] bg-[#121215] px-2.5 py-1 font-mono text-[11.5px] text-[#E4E4E7]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </div>
 

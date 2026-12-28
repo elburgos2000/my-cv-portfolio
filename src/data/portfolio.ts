@@ -8,6 +8,7 @@ export interface ProjectCaseStudy {
   category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: Record<Lang, string>;
   title: Record<Lang, string>;
+  businessPainShort: Record<Lang, string>;
   summary: Record<Lang, string>;
   keyMetric: Record<Lang, string>;
   stack: string[];
@@ -15,7 +16,6 @@ export interface ProjectCaseStudy {
   solution: Record<Lang, string>;
   results: Record<Lang, string[]>;
   repoUrl?: string;
-  liveUrl?: string;
 }
 
 export interface ImpactMetric {
@@ -23,6 +23,19 @@ export interface ImpactMetric {
   label: Record<Lang, string>;
   detail: Record<Lang, string>;
   accent?: boolean;
+}
+
+export interface PhilosophyPillar {
+  code: string;
+  title: Record<Lang, string>;
+  description: Record<Lang, string>;
+}
+
+export interface RepoItem {
+  name: string;
+  category: string;
+  summary: Record<Lang, string>;
+  url: string;
 }
 
 export interface StackBlock {
@@ -87,6 +100,42 @@ export const IMPACT_METRICS: ImpactMetric[] = [
   },
 ];
 
+export const PHILOSOPHY_PILLARS: PhilosophyPillar[] = [
+  {
+    code: '01',
+    title: {
+      es: 'Datos sobre intuición',
+      en: 'Data over intuition',
+    },
+    description: {
+      es: 'Cada desarrollo o plataforma debe medir conversión, productividad y fugas reales para respaldar decisiones financieras.',
+      en: 'Every platform or pipeline must measure real conversion, productivity, and leakage to back financial decisions.',
+    },
+  },
+  {
+    code: '02',
+    title: {
+      es: 'Activos escalables, no parches',
+      en: 'Scalable assets, not patches',
+    },
+    description: {
+      es: 'Software limpio, modular y propio que elimina cuellos de botella y crece con la operación sin acumular deuda técnica.',
+      en: 'Clean, modular, owned software that removes bottlenecks and scales with operations without accumulating technical debt.',
+    },
+  },
+  {
+    code: '03',
+    title: {
+      es: 'Ejecución End-to-End',
+      en: 'End-to-End Execution',
+    },
+    description: {
+      es: 'Capacidad integral para ir desde la extracción en base de datos y modelado analítico hasta la interfaz final o el tablero ejecutivo.',
+      en: 'Full ownership from raw database extraction and analytical modeling all the way to the executive dashboard or web interface.',
+    },
+  },
+];
+
 export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'centro-mando-mar',
@@ -100,6 +149,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
       es: 'Centro de Mando MAR',
       en: 'MAR Command Center',
     },
+    businessPainShort: {
+      es: 'Decisiones tardías por reportes planos dispersos y cargas lentas.',
+      en: 'Delayed decisions caused by fragmented flat reports and slow queries.',
+    },
     summary: {
       es: 'Portal analítico web construido con Python, DuckDB y Apache Parquet con sincronizador RPA en cascada y asistente de consulta ejecutiva.',
       en: 'Web analytics portal built with Python, DuckDB, and Apache Parquet featuring a cascading RPA sync engine and executive query assistant.',
@@ -110,23 +163,23 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
     stack: ['Python', 'DuckDB', 'Apache Parquet', 'FastAPI', 'React', 'RPA'],
     problem: {
-      es: 'La operación consolidaba múltiples reportes planos y consultas dispersas de alto volumen con tiempos de carga elevados y dependencia de actualizaciones manuales.',
-      en: 'Operations consolidated multiple flat reports and high-volume queries with slow load times and manual refresh dependencies.',
+      es: 'Decisiones operativas lentas y horas perdidas consolidando múltiples reportes planos con consultas pesadas que saturaban servidores y dependían de actualizaciones manuales.',
+      en: 'Slow operational decisions and hours lost consolidating flat reports with heavy queries that saturated servers and depended on manual refreshes.',
     },
     solution: {
-      es: 'Se diseñó un portal analítico desacoplado sobre almacenamiento columnar Apache Parquet consultado en memoria con DuckDB, acompañado de un sincronizador RPA en cascada y un asistente de consultas ejecutivas.',
-      en: 'Designed a decoupled analytics portal over columnar Apache Parquet queried in-memory via DuckDB, paired with a cascading RPA sync pipeline and an executive query assistant.',
+      es: 'Arquitectura analítica desacoplada sobre almacenamiento columnar Apache Parquet consultado en memoria con DuckDB, sincronización RPA en cascada y consola de consulta ejecutiva unificada.',
+      en: 'Decoupled analytical architecture over columnar Apache Parquet queried in-memory with DuckDB, cascading RPA sync, and a unified executive query console.',
     },
     results: {
       es: [
-        'Agregaciones analíticas sub-segundo sobre históricos operativos sin saturar servidores transaccionales.',
-        'Sincronización desatendida en cascada que elimina pasos repetitivos de actualización.',
-        'Consulta ejecutiva unificada de KPIs, control estadístico y alertas desde una sola interfaz web.',
+        'Agregaciones analíticas sub-segundo sobre históricos operativos sin impactar bases transaccionales.',
+        'Sincronización desatendida en cascada que elimina cuellos de botella de actualización.',
+        'Visibilidad ejecutiva unificada de KPIs, control Six Sigma y alertas en una sola interfaz.',
       ],
       en: [
-        'Sub-second analytical aggregations over historical operational datasets without loading transactional DBs.',
-        'Unattended cascading sync eliminating repetitive manual refresh cycles.',
-        'Unified executive consultation of KPIs, statistical process control, and alerts in one web interface.',
+        'Sub-second analytical aggregations over historical operational datasets with zero transactional load.',
+        'Unattended cascading synchronization removing recurring refresh bottlenecks.',
+        'Unified executive visibility across KPIs, Six Sigma control charts, and alerts.',
       ],
     },
     repoUrl: 'https://github.com/elburgos2000/telecom-bi-warehouse-dashboard',
@@ -143,205 +196,303 @@ export const PROJECTS: ProjectCaseStudy[] = [
       es: 'Automatización de Reportería & Bonos Vodafone',
       en: 'Vodafone Reporting & Bonus Automation',
     },
+    businessPainShort: {
+      es: 'Cuellos de botella en cierres de reportería y reconciliaciones manuales.',
+      en: 'Reporting closure bottlenecks and error-prone manual reconciliations.',
+    },
     summary: {
       es: 'Optimización de consultas T-SQL (CTEs, Window Functions) y flujos en Python/Polars, reduciendo tiempos de entrega en 40%.',
       en: 'T-SQL query optimization (CTEs, Window Functions) and Python/Polars pipelines reducing reporting delivery times by 40%.',
     },
     keyMetric: {
-      es: '-40% tiempo de entrega',
+      es: '-40% latencia de entrega',
       en: '-40% delivery latency',
     },
     stack: ['T-SQL', 'Python', 'Polars', 'Pandas', 'Power BI', 'DAX'],
     problem: {
-      es: 'Los cierres de reportería y consolidación de incentivos requerían múltiples cruces en hojas de cálculo con alto riesgo de inconsistencias y cuellos de botella en SQL.',
-      en: 'Reporting closures and incentive reconciliations relied on multi-file spreadsheet joins with high discrepancy risk and SQL bottlenecks.',
+      es: 'Los cierres de reportería y consolidación de bonos dependían de múltiples hojas de cálculo manuales y consultas SQL lentas, elevando el riesgo de discrepancias financieras y retrasos de entrega.',
+      en: 'Reporting closures and incentive consolidations depended on manual multi-file spreadsheets and slow SQL queries, raising financial discrepancy risk and delivery delays.',
     },
     solution: {
-      es: 'Reescritura de consultas críticas en T-SQL usando CTEs y funciones de ventana junto con pipelines vectorizados en Python y Polars para validación automática y carga limpia hacia Power BI.',
-      en: 'Refactored critical T-SQL queries using CTEs and window functions combined with vectorized Python/Polars pipelines for automated validation and clean Power BI ingestion.',
+      es: 'Reingeniería de consultas críticas en T-SQL con CTEs y funciones de ventana acoplada a pipelines vectorizados en Python y Polars para validación determinística y carga directa a Power BI.',
+      en: 'Refactored critical T-SQL queries with CTEs and window functions paired with vectorized Python/Polars pipelines for deterministic validation and clean Power BI ingestion.',
     },
     results: {
       es: [
-        'Reducción de hasta 40% en la latencia de procesamiento y entrega de reportes operativos.',
+        'Reducción de hasta 40% en latencia de procesamiento y tiempos de entrega operativa.',
         'Eliminación de reconciliaciones manuales recurrentes entre tablas de negocio.',
-        'Cobertura operativa consistente para cuentas globales de telecomunicaciones.',
+        '75% de cobertura operativa estandarizada en cuentas globales de telecomunicaciones.',
       ],
       en: [
         'Up to 40% reduction in operational processing and reporting delivery latency.',
-        'Eliminated recurring manual reconciliations across core business tables.',
-        'Consistent operational reporting coverage across global telecom accounts.',
+        'Eliminated recurring manual reconciliations across core operational tables.',
+        '75% standardized operational reporting coverage across global telecom accounts.',
       ],
     },
+    repoUrl: 'https://github.com/elburgos2000/bonus-consolidator-exporter',
   },
   {
     id: 'call-x-sale',
     year: '2025',
     category: 'data-bi',
     categoryLabel: {
-      es: 'Analytics',
-      en: 'Analytics',
+      es: 'Analytics · ROI',
+      en: 'Analytics · ROI',
     },
     title: {
       es: 'Rastreador de Conversión Call X Sale',
       en: 'Call X Sale Conversion Tracker',
     },
+    businessPainShort: {
+      es: 'Fuga de clientes y ventas sin visibilidad en tiempo real.',
+      en: 'Commercial conversion leakage without real-time funnel visibility.',
+    },
     summary: {
-      es: 'Modelo visual estratégico que identificó una pérdida del 15% en conversión comercial operativa.',
-      en: 'Strategic visual analytics model that identified a 15% operational commercial conversion leakage.',
+      es: 'Modelo visual estratégico que identificó y permitió corregir una pérdida del 15% en conversión comercial operativa.',
+      en: 'Strategic visual analytics model that identified and helped recover a 15% operational commercial conversion leakage.',
     },
     keyMetric: {
-      es: '-15% fuga detectada',
-      en: '-15% leakage uncovered',
+      es: '-15% fuga comercial corregida',
+      en: '-15% commercial leakage fixed',
     },
     stack: ['Power BI', 'DAX', 'SQL Server', 'Window Functions', 'Modelado Estrella'],
     problem: {
-      es: 'La dirección carecía de trazabilidad granular entre el volumen de llamadas atendidas y el cierre efectivo de ventas por segmento y equipo.',
-      en: 'Leadership lacked granular traceability between handled call volume and closed sales across segments and teams.',
+      es: 'Fuga de clientes y caída de ventas sin visibilidad en tiempo real: la dirección no podía aislar en qué etapa del embudo, equipo o franja horaria se perdían las conversiones.',
+      en: 'Customer drop-off and lost sales without real-time visibility: leadership could not isolate which funnel stage, team, or shift was losing conversions.',
     },
     solution: {
-      es: 'Se construyó un modelo dimensional en Power BI alimentado por consultas SQL con funciones de ventana para descomponer cada etapa del embudo Call X Sale.',
-      en: 'Built a dimensional Power BI model fed by window-function SQL queries to decompose each stage of the Call X Sale conversion funnel.',
+      es: 'Construcción de un modelo dimensional en Power BI alimentado por SQL con funciones de ventana para auditar cada paso del embudo Call X Sale con alertas ejecutivas.',
+      en: 'Engineered a dimensional Power BI model powered by window-function SQL to audit every stage of the Call X Sale conversion funnel with executive tracking.',
     },
     results: {
       es: [
-        'Detección y cuantificación de una fuga del 15% en la conversión de embudos comerciales.',
-        'Visibilidad accionable por campaña, supervisor y franja horaria para gerencia operativa.',
-        'Base estandarizada de KPIs para seguimiento semanal de rendimiento comercial.',
+        'Detección y corrección de una fuga del 15% en la conversión comercial operativa.',
+        'Visibilidad accionable inmediata por campaña, supervisor y ventana operativa.',
+        'Estandarización de KPIs comerciales para decisiones semanales de rentabilidad.',
       ],
       en: [
-        'Detected and quantified a 15% leakage across commercial conversion funnels.',
-        'Actionable visibility by campaign, supervisor, and time slot for operations leadership.',
-        'Standardized KPI foundation for weekly commercial performance tracking.',
+        'Detected and corrected a 15% leakage in operational commercial conversion.',
+        'Immediate actionable visibility by campaign, supervisor, and operating window.',
+        'Standardized commercial KPIs backing weekly revenue optimization decisions.',
       ],
     },
+    repoUrl: 'https://github.com/elburgos2000/agent-performance-ranking',
   },
   {
     id: 'axioma-liquidacion',
     year: '2026',
     category: 'automation',
     categoryLabel: {
-      es: 'Automatización',
-      en: 'Automation',
+      es: 'Automatización · Motor Financiero',
+      en: 'Automation · Settlement Engine',
     },
     title: {
       es: 'A.X.I.O.M.A — Motor de Liquidación',
       en: 'A.X.I.O.M.A — Incentive Settlement Engine',
+    },
+    businessPainShort: {
+      es: 'Procesos manuales de liquidación que generaban retrasos y errores.',
+      en: 'Manual incentive settlements causing delays, rework, and payout errors.',
     },
     summary: {
       es: 'Sistema automatizado de cálculo de incentivos y auditoría de reglas de negocio para operación BPO.',
       en: 'Automated incentive calculation and business-rule auditing engine for BPO operations.',
     },
     keyMetric: {
-      es: 'Auditoría determinística',
-      en: 'Deterministic auditing',
+      es: 'Auditoría determinística 100%',
+      en: '100% deterministic auditing',
     },
     stack: ['Python', 'SQLite', 'DuckDB', 'OpenPyXL', 'Reglas de Negocio', 'ETL'],
     problem: {
-      es: 'La liquidación de bonos con matrices cambiantes por rol, adherencia y cumplimiento de metas generaba reprocesos y auditorías manuales lentas.',
-      en: 'Settling bonuses across shifting matrices by role, adherence, and target thresholds caused rework and slow manual audits.',
+      es: 'Procesos manuales de liquidación de bonos con matrices cambiantes por rol, adherencia y metas generaban retrasos, errores de pago y auditorías costosas cada cierre.',
+      en: 'Manual bonus settlement workflows across shifting role matrices, adherence, and KPI thresholds generated delays, payout errors, and costly audits every cycle.',
     },
     solution: {
-      es: 'Desarrollo de un motor modular de reglas de negocio que ingesta matrices operativas, valida excepciones, ejecuta el cálculo determinístico de incentivos y genera trazabilidad auditable.',
-      en: 'Engineered a modular business-rule engine ingesting operational matrices, validating exceptions, executing deterministic incentive calculations, and emitting auditable logs.',
+      es: 'Motor modular de reglas de negocio en Python y SQL que ingesta matrices operativas, valida excepciones automáticamente y ejecuta cálculos determinísticos con bitácora auditable.',
+      en: 'Modular Python and SQL business-rule engine ingesting operational matrices, validating anomalies automatically, and running deterministic calculations with auditable logs.',
     },
     results: {
       es: [
-        'Estandarización completa del cálculo de incentivos con trazabilidad fila por fila.',
-        'Detección temprana de inconsistencias de mapeo y duplicados antes del cierre.',
-        'Arquitectura desacoplada preparada para evolucionar reglas sin reescribir el núcleo.',
+        'Eliminación de errores manuales mediante trazabilidad determinística fila por fila.',
+        'Detección temprana de duplicados y anomalías de mapeo antes del desembolso.',
+        'Activo de software modular que escala nuevas políticas de bonos sin reescribir el núcleo.',
       ],
       en: [
-        'End-to-end standardization of incentive calculations with row-level traceability.',
-        'Early detection of mapping anomalies and duplicates prior to payout closure.',
-        'Decoupled rule architecture ready for policy updates without rewriting core logic.',
+        'Eliminated manual payout errors through row-level deterministic traceability.',
+        'Early detection of duplicates and mapping anomalies prior to payroll payout.',
+        'Modular software asset scaling new incentive policies without rewriting core logic.',
       ],
     },
+    repoUrl: 'https://github.com/elburgos2000/axioma-incentive-engine',
   },
   {
     id: 'fuga-telecomunicaciones',
     year: '2026',
     category: 'data-bi',
     categoryLabel: {
-      es: 'Data Science',
-      en: 'Data Science',
+      es: 'Data Science · Retención',
+      en: 'Data Science · Retention',
     },
     title: {
       es: 'Modelo Analítico de Fuga en Telecomunicaciones',
       en: 'Telecom Churn Analytical Model',
+    },
+    businessPainShort: {
+      es: 'Inversión de retención diluida por falta de segmentación de riesgo.',
+      en: 'Diluted retention budgets due to unsegmented customer churn risk.',
     },
     summary: {
       es: 'Análisis predictivo en Python y SQL sobre más de 7,000 registros de clientes para identificar variables críticas de cancelación.',
       en: 'Predictive analysis in Python and SQL over 7,000+ customer records to isolate critical churn drivers.',
     },
     keyMetric: {
-      es: '7,000+ registros analizados',
-      en: '7,000+ records analyzed',
+      es: '7,000+ perfiles segmentados',
+      en: '7,000+ profiles segmented',
     },
     stack: ['Python', 'SQL', 'Pandas', 'Scikit-Learn', 'Feature Engineering'],
     problem: {
-      es: 'Priorizar acciones de retención sin segmentación cuantitativa diluía recursos en clientes de bajo riesgo mientras segmentos críticos cancelaban.',
-      en: 'Prioritizing retention without quantitative segmentation diluted effort on low-risk users while high-risk segments churned.',
+      es: 'Ejecutar campañas de retención sin priorización cuantitativa malgastaba presupuesto en cuentas estables mientras segmentos de alto riesgo cancelaban sin alerta previa.',
+      en: 'Running retention campaigns without quantitative prioritization wasted budget on stable accounts while high-risk segments churned unnoticed.',
     },
     solution: {
-      es: 'Construcción de un flujo reproducible de depuración SQL, ingeniería de variables y modelado analítico en Python sobre más de 7,000 perfiles para rankear factores de riesgo.',
-      en: 'Built a reproducible workflow of SQL cleansing, feature engineering, and analytical modeling in Python over 7,000+ customer profiles to rank churn risk drivers.',
+      es: 'Flujo reproducible de depuración SQL, ingeniería de variables y modelado analítico en Python sobre más de 7,000 registros para rankear los factores críticos de cancelación.',
+      en: 'Reproducible workflow of SQL cleansing, feature engineering, and Python analytical modeling over 7,000+ records to rank critical cancellation drivers.',
     },
     results: {
       es: [
-        'Identificación y jerarquización de variables de riesgo por tipo de contrato, antigüedad y soporte.',
-        'Segmentación accionable de cohortes prioritarias para estrategias de retención preventiva.',
-        'Pipeline reproducible listo para recalibración y validación de métricas según umbral operativo.',
+        'Priorización objetiva de variables críticas de riesgo (tipo de contrato, antigüedad y soporte).',
+        'Segmentación accionable de cohortes prioritarias para optimizar el retorno de retención.',
+        'Pipeline limpio y reproducible listo para recalibración periódica en producción.',
       ],
       en: [
-        'Ranked key risk variables across contract type, tenure, and support interactions.',
-        'Actionable risk cohort segmentation for proactive retention campaigns.',
-        'Reproducible pipeline ready for threshold calibration and ongoing metric validation.',
+        'Objective ranking of critical churn drivers across contract type, tenure, and support.',
+        'Actionable risk cohort segmentation maximizing retention campaign ROI.',
+        'Clean reproducible pipeline ready for periodic production recalibration.',
       ],
     },
-    repoUrl: 'https://github.com/elburgos2000/telecom-bi-warehouse-dashboard',
+    repoUrl: 'https://github.com/elburgos2000/growth-analytics-consolidator',
   },
   {
     id: 'plataformas-web-corporativas',
     year: '2026',
     category: 'web',
     categoryLabel: {
-      es: 'Desarrollo Web',
-      en: 'Web Engineering',
+      es: 'Desarrollo Web & IA',
+      en: 'Web & AI Engineering',
     },
     title: {
-      es: 'Plataformas Web Corporativas & Catálogo Interactivo',
-      en: 'Corporate Web Platforms & Interactive Catalogs',
+      es: 'Plataformas Web Corporativas & EchoBridge AI',
+      en: 'Corporate Web Platforms & EchoBridge AI',
+    },
+    businessPainShort: {
+      es: 'Sitios comerciales lentos y barreras técnicas de comunicación operativa.',
+      en: 'Slow commercial sites and technical barriers in real-time operations.',
     },
     summary: {
-      es: 'Desarrollo de sitios comerciales de alta velocidad con Astro, TypeScript y Tailwind CSS.',
-      en: 'High-speed commercial web platforms engineered with Astro, TypeScript, and Tailwind CSS.',
+      es: 'Desarrollo de sitios comerciales de alta velocidad con Astro, TypeScript y Tailwind CSS, más soluciones de audio IA en tiempo real.',
+      en: 'High-speed commercial web platforms engineered with Astro, TypeScript, and Tailwind CSS alongside real-time AI audio tooling.',
     },
     keyMetric: {
-      es: 'Arquitectura estática · Edge',
-      en: 'Static Islands · Edge-ready',
+      es: 'Cloud Run · Edge-ready',
+      en: 'Cloud Run · Edge-ready',
     },
     stack: ['Astro', 'React', 'TypeScript', 'Tailwind CSS', 'Docker', 'Cloud Run'],
     problem: {
-      es: 'Los sitios comerciales tradicionales arrastraban JavaScript innecesario, tiempos de carga lentos en móvil y catálogos difíciles de mantener.',
-      en: 'Traditional commercial websites shipped unnecessary JavaScript, suffered slow mobile loads, and had rigid catalogs.',
+      es: 'Sitios corporativos pesados penalizaban la conversión móvil y equipos operativos necesitaban herramientas ligeras de alto rendimiento desplegables sin fricción.',
+      en: 'Heavy corporate sites penalized mobile conversion while operational teams needed lightweight high-performance tools deployable without friction.',
     },
     solution: {
-      es: 'Implementación de arquitectura de islas con Astro y React tipado en TypeScript, estilos sistemáticos con Tailwind CSS y despliegue contenedorizado en Google Cloud Run.',
-      en: 'Implemented islands architecture with Astro and typed React components, systematic Tailwind CSS styling, and containerized Google Cloud Run deployments.',
+      es: 'Arquitectura de islas estáticas con Astro, React tipado en TypeScript y Tailwind CSS desplegada en Google Cloud Run con contenedores multi-etapa Docker + Nginx.',
+      en: 'Static islands architecture using Astro, strict TypeScript React, and Tailwind CSS deployed to Google Cloud Run via multi-stage Docker + Nginx builds.',
     },
     results: {
       es: [
-        'Carga inicial ultrarrápida enviando JavaScript solo a componentes interactivos críticos.',
-        'Diseño responsivo sobrio enfocado en conversión y lectura técnica sin sobrecarga visual.',
-        'Pipelines de compilación reproducibles con Docker y Nginx listos para producción.',
+        'Carga inicial ultrarrápida hidratando JavaScript solo en islas interactivas.',
+        'Diseño sobrio enfocado en claridad ejecutiva y conversión sin ruido visual.',
+        'Despliegues reproducibles en la nube con infraestructura contenedorizada.',
       ],
       en: [
-        'Ultra-fast initial page loads shipping JavaScript strictly to interactive islands.',
-        'Restrained responsive layout focused on clarity and conversion without visual bloat.',
-        'Reproducible Docker + Nginx build pipelines ready for production deployments.',
+        'Ultra-fast initial page loads hydrating JavaScript strictly on interactive islands.',
+        'Restrained layout focused on executive clarity and conversion without clutter.',
+        'Reproducible cloud deployments backed by containerized infrastructure.',
       ],
     },
-    repoUrl: 'https://github.com/elburgos2000/my-cv-portfolio',
+    repoUrl: 'https://github.com/elburgos2000/echobridge-ai',
+  },
+];
+
+export const GITHUB_ECOSYSTEM: RepoItem[] = [
+  {
+    name: 'telecom-bi-warehouse-dashboard',
+    category: 'Data Warehouse',
+    summary: {
+      es: 'Star Schema Kimball en T-SQL, motor columnar DuckDB OLAP y dashboard ejecutivo con consola SQL.',
+      en: 'Kimball Star Schema in T-SQL, DuckDB OLAP columnar engine, and executive dashboard with live SQL console.',
+    },
+    url: 'https://github.com/elburgos2000/telecom-bi-warehouse-dashboard',
+  },
+  {
+    name: 'axioma-incentive-engine',
+    category: 'FinOps / BPO',
+    summary: {
+      es: 'Motor determinístico de liquidación de incentivos y auditoría de reglas de negocio en Python.',
+      en: 'Deterministic incentive settlement engine and business-rule auditor in Python.',
+    },
+    url: 'https://github.com/elburgos2000/axioma-incentive-engine',
+  },
+  {
+    name: 'office-bi-executive-toolkit',
+    category: 'BI Productivity',
+    summary: {
+      es: 'Suite de auditoría PBIX/DAX, perfilador de Excel/CSV y banco de pruebas SQL local en DuckDB.',
+      en: 'PBIX/DAX auditing suite, Excel/CSV data profiler, and local DuckDB SQL workbench.',
+    },
+    url: 'https://github.com/elburgos2000/office-bi-executive-toolkit',
+  },
+  {
+    name: 'bonus-consolidator-exporter',
+    category: 'ETL Pipeline',
+    summary: {
+      es: 'Consolidador y exportador automatizado de reportes operativos e incentivos.',
+      en: 'Automated ETL consolidator and reporting exporter for operational incentives.',
+    },
+    url: 'https://github.com/elburgos2000/bonus-consolidator-exporter',
+  },
+  {
+    name: 'echobridge-ai',
+    category: 'AI Audio',
+    summary: {
+      es: 'Motor de traducción multilingüe de voz y texto en tiempo real asistido por IA.',
+      en: 'Real-time multilingual voice and text translation engine powered by AI.',
+    },
+    url: 'https://github.com/elburgos2000/echobridge-ai',
+  },
+  {
+    name: 'incentive-modeling-simulator',
+    category: 'Financial Modeling',
+    summary: {
+      es: 'Simulador analítico de escenarios y escalas de bonificación para impacto presupuestal.',
+      en: 'Analytical tier simulator evaluating incentive payout scenarios and budget impact.',
+    },
+    url: 'https://github.com/elburgos2000/incentive-modeling-simulator',
+  },
+  {
+    name: 'agent-performance-ranking',
+    category: 'Operations BI',
+    summary: {
+      es: 'Tablero web de ranking de desempeño operativo (FCR & AHT) para seguimiento de equipos.',
+      en: 'Web operational performance ranking dashboard (FCR & AHT) for team tracking.',
+    },
+    url: 'https://github.com/elburgos2000/agent-performance-ranking',
+  },
+  {
+    name: 'quantitative-trading-engine',
+    category: 'ML & Risk',
+    summary: {
+      es: 'Motor algorítmico cuantitativo en Python con auditoría pre-trade, gestión de riesgo y Pytest.',
+      en: 'Quantitative Python trading engine with pre-trade risk auditing and Pytest coverage.',
+    },
+    url: 'https://github.com/elburgos2000/quantitative-trading-engine',
   },
 ];
 
@@ -448,37 +599,44 @@ export const UI_COPY = {
     brandSub: 'Data & Software Engineering',
     nav: {
       impact: 'Impacto',
+      philosophy: 'Filosofía',
       projects: 'Proyectos',
       architecture: 'Arquitectura',
       trajectory: 'Trayectoria',
     },
     downloadCv: 'Descargar CV (PDF)',
-    eyebrow: 'BOGOTÁ, CO · DATA OFFICE & SOFTWARE ENGINEERING',
-    heroTitle: 'Arquitectura de datos, automatización BI e ingeniería de software.',
+    eyebrow: 'BOGOTÁ, CO · ARQUITECTURA DE SOLUCIONES DE NEGOCIO & BI',
+    heroTitle:
+      'No construyo código aislado. Diseño arquitectura de datos, automatización BI y software que resuelven cuellos de botella y escalan el negocio.',
     heroBody:
-      'Soy Camilo Burgos Palomino, Analista de BI y estudiante de Ingeniería de Software (UNIMINUTO). Diseño pipelines automatizados en SQL y Python, modelos analíticos en Power BI y aplicaciones web de alto rendimiento.',
+      'Convierto datos dispersos y procesos manuales en sistemas de alto rendimiento que detectan fugas de conversión, reducen latencia operativa y respaldan decisiones financieras.',
     ctaProjects: 'Explorar Proyectos',
     ctaCopy: 'Copiar correo',
     ctaCopied: 'Correo copiado',
     portraitCaption: 'Camilo Burgos Palomino — BI & Software',
-    portraitMeta: 'BOGOTÁ · DISPONIBLE PARA PROYECTOS',
+    portraitMeta: 'BOGOTÁ · DATA OFFICE & ARQUITECTURA',
     impactHeading: 'Impacto Cuantificado',
-    impactSub: 'Métricas verificadas en operaciones de datos, automatización y estabilidad técnica.',
-    projectsHeading: 'Proyectos & Estudios de Caso',
-    projectsSub: 'Selección de sistemas de BI, automatización operativa y arquitectura web.',
+    impactSub: 'Métricas verificadas en operaciones de datos, conversión comercial y estabilidad técnica.',
+    philosophyHeading: 'Filosofía de Ingeniería',
+    philosophySub: 'Enfoque orientado a retorno operativo, activos mantenibles y ejecución completa.',
+    projectsHeading: 'Estudios de Caso · Problema a Retorno',
+    projectsSub: 'Cada proyecto parte de un cuello de botella real de negocio y cierra con impacto verificable.',
     filters: {
       all: 'Todos',
       'data-bi': 'Data & BI',
       automation: 'Automatización',
       web: 'Desarrollo Web',
     },
-    viewArchitecture: 'Ver arquitectura',
-    drawerProblem: 'Problema operativo',
-    drawerSolution: 'Solución implementada',
+    viewArchitecture: 'Ver dolor y arquitectura',
+    drawerProblem: '01 · Dolor del negocio',
+    drawerSolution: '02 · Arquitectura técnica implementada',
+    drawerResults: '03 · Retorno medible',
     drawerStack: 'Stack técnico',
-    drawerResults: 'Resultados clave',
-    drawerRepo: 'Ver repositorio',
+    drawerRepo: 'Ver repositorio en GitHub',
     drawerClose: 'Cerrar panel',
+    reposHeading: 'Ecosistema de Repositorios Verificados',
+    reposSub: 'Código limpio, sanitizado y documentado disponible en @elburgos2000.',
+    reposAllLink: 'Ver perfil completo en GitHub',
     stackHeading: 'Arquitectura & Stack Técnico',
     stackSub: 'Herramientas organizadas por capa de ingeniería, sin escalas subjetivas.',
     trajectoryHeading: 'Trayectoria & Formación',
@@ -489,13 +647,13 @@ export const UI_COPY = {
     languagesLabel: 'Idiomas',
     languagesValue: 'Español (Nativo) · Inglés (Intermedio — lectura técnica y documentación)',
     contactHeading: 'Contacto Directo',
-    contactSub: 'Disponible para roles de Data Analytics, Business Intelligence y desarrollo web técnico.',
+    contactSub: 'Disponible para roles de Data Analytics, Business Intelligence y arquitectura de soluciones.',
     fieldName: 'Nombre',
     fieldNamePlaceholder: 'Tu nombre o empresa',
     fieldEmail: 'Correo',
     fieldEmailPlaceholder: 'nombre@empresa.com',
     fieldMessage: 'Mensaje',
-    fieldMessagePlaceholder: 'Cuéntame brevemente sobre el proyecto o rol...',
+    fieldMessagePlaceholder: 'Cuéntame brevemente sobre el reto operativo, proyecto o rol...',
     sendButton: 'Preparar correo',
     sentNotice: 'Cliente de correo listo. También puedes escribir directamente a brayancamiloburgospalomino@gmail.com.',
     footerBrand: 'Palomino | Desarrollo Web & BI — Bogotá, Colombia',
@@ -504,37 +662,44 @@ export const UI_COPY = {
     brandSub: 'Data & Software Engineering',
     nav: {
       impact: 'Impact',
+      philosophy: 'Philosophy',
       projects: 'Projects',
       architecture: 'Architecture',
       trajectory: 'Experience',
     },
     downloadCv: 'Download CV (PDF)',
-    eyebrow: 'BOGOTÁ, CO · DATA OFFICE & SOFTWARE ENGINEERING',
-    heroTitle: 'Data architecture, BI automation, and software engineering.',
+    eyebrow: 'BOGOTÁ, CO · BUSINESS SOLUTIONS & BI ARCHITECTURE',
+    heroTitle:
+      'I do not build isolated code. I design data architecture, BI automation, and software that eliminate bottlenecks and scale business.',
     heroBody:
-      'I am Camilo Burgos Palomino, a BI Analyst and Software Engineering student (UNIMINUTO). I design automated SQL and Python pipelines, analytical Power BI models, and high-performance web applications.',
+      'I transform fragmented data and manual workflows into high-performance systems that detect conversion leakage, cut operational latency, and back financial decisions.',
     ctaProjects: 'Explore Projects',
     ctaCopy: 'Copy email',
     ctaCopied: 'Email copied',
     portraitCaption: 'Camilo Burgos Palomino — BI & Software',
-    portraitMeta: 'BOGOTÁ · AVAILABLE FOR ENGAGEMENTS',
+    portraitMeta: 'BOGOTÁ · DATA OFFICE & ARCHITECTURE',
     impactHeading: 'Quantified Impact',
-    impactSub: 'Verified metrics across data operations, reporting automation, and technical stability.',
-    projectsHeading: 'Projects & Case Studies',
-    projectsSub: 'Selected Business Intelligence platforms, workflow automation, and web engineering.',
+    impactSub: 'Verified metrics across data operations, commercial conversion, and technical stability.',
+    philosophyHeading: 'Engineering Philosophy',
+    philosophySub: 'Focused on operational ROI, maintainable software assets, and end-to-end delivery.',
+    projectsHeading: 'Case Studies · Problem to Return',
+    projectsSub: 'Every system starts with a concrete business bottleneck and closes with measurable return.',
     filters: {
       all: 'All',
       'data-bi': 'Data & BI',
       automation: 'Automation',
       web: 'Web Engineering',
     },
-    viewArchitecture: 'View architecture',
-    drawerProblem: 'Operational problem',
-    drawerSolution: 'Implemented solution',
+    viewArchitecture: 'Inspect pain & architecture',
+    drawerProblem: '01 · Business pain',
+    drawerSolution: '02 · Implemented architecture',
+    drawerResults: '03 · Measurable return',
     drawerStack: 'Technical stack',
-    drawerResults: 'Key outcomes',
-    drawerRepo: 'Open repository',
+    drawerRepo: 'Open repository on GitHub',
     drawerClose: 'Close drawer',
+    reposHeading: 'Verified GitHub Ecosystem',
+    reposSub: 'Clean, sanitized, production-focused repositories published under @elburgos2000.',
+    reposAllLink: 'View full GitHub profile',
     stackHeading: 'Architecture & Technical Stack',
     stackSub: 'Core tooling organized by engineering layer without subjective progress bars.',
     trajectoryHeading: 'Experience & Education',
@@ -545,13 +710,13 @@ export const UI_COPY = {
     languagesLabel: 'Languages',
     languagesValue: 'Spanish (Native) · English (Intermediate — technical reading & documentation)',
     contactHeading: 'Direct Contact',
-    contactSub: 'Open to Data Analytics, Business Intelligence, and technical web engineering opportunities.',
+    contactSub: 'Open to Data Analytics, Business Intelligence, and business solution engineering roles.',
     fieldName: 'Name',
     fieldNamePlaceholder: 'Your name or company',
     fieldEmail: 'Email',
     fieldEmailPlaceholder: 'name@company.com',
     fieldMessage: 'Message',
-    fieldMessagePlaceholder: 'Share a brief overview of the project or opportunity...',
+    fieldMessagePlaceholder: 'Share a brief overview of the operational challenge or role...',
     sendButton: 'Compose email',
     sentNotice: 'Mail client opened. You can also reach out directly at brayancamiloburgospalomino@gmail.com.',
     footerBrand: 'Palomino | Desarrollo Web & BI — Bogotá, Colombia',
